@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="全栈开发者 | 网站开发 · Chrome 插件 · 小程序 · AI 工具。用 AI 提效，交付快 3 倍。">
+<meta property="og:title" content="fx2329 - Full-Stack Developer Portfolio">
+<meta property="og:description" content="Website Development · Chrome Extensions · Mini Programs · AI Tools">
+<title>fx2329 | Full-Stack Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,sans-serif;background:#050508;color:#e2e4e9;line-height:1.6}
+nav{position:fixed;top:0;width:100%;background:rgba(5,5,8,.85);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a2e;z-index:100;padding:14px 0}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-weight:700;font-size:16px;color:#e2e4e9;text-decoration:none;letter-spacing:-.5px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:#6b7280;text-decoration:none;font-size:13px;transition:color .2s}
+.nav-links a:hover{color:#e2e4e9}
+
+section{padding:80px 20px;max-width:1100px;margin:0 auto}
+
+.hero{padding-top:140px;text-align:center}
+.hero h1{font-size:48px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:#6b7280;max-width:540px;margin:0 auto 32px}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:#111122;border:1px solid #1a1a2e;border-radius:20px;font-size:12px;color:#9ca3af}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:#22c55e}
+
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-outline{border:1px solid #2a2a40;color:#9ca3af;background:transparent}
+.btn-outline:hover{border-color:#6366f1;color:#e2e4e9}
+
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#6366f1;margin-bottom:12px;font-weight:600}
+h2{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:12px}
+.section-desc{color:#6b7280;font-size:14px;margin-bottom:40px;max-width:500px}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.project-card{background:#0a0a14;border:1px solid #1a1a2e;border-radius:12px;padding:24px;transition:all .2s;text-decoration:none;display:block}
+.project-card:hover{border-color:#6366f1;transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.1)}
+.project-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.project-card h3{font-size:16px;font-weight:600;color:#e2e4e9;margin-bottom:6px}
+.project-card .tech{font-size:11px;color:#6366f1;margin-bottom:8px;font-family:monospace}
+.project-card .desc{font-size:13px;color:#6b7280;line-height:1.5}
+.project-card .link-hint{font-size:11px;color:#4b5563;margin-top:10px;display:flex;align-items:center;gap:4px}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.service-card{background:#0a0a14;border:1px solid #1a1a2e;border-radius:10px;padding:20px}
+.service-card .s-icon{font-size:22px;margin-bottom:10px}
+.service-card h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.service-card p{font-size:12px;color:#6b7280;line-height:1.6}
+.price-tag{display:inline-block;margin-top:10px;padding:4px 10px;background:rgba(99,102,241,.1);border-radius:4px;font-size:12px;color:#a5b4fc;font-weight:600}
+
+.process{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.process-step{text-align:center;padding:20px}
+.process-step .step-num{width:36px;height:36px;border-radius:50%;background:#6366f1;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-bottom:12px}
+.process-step h4{font-size:14px;margin-bottom:4px}
+.process-step p{font-size:11px;color:#6b7280}
+
+.contact-box{background:#0a0a14;border:1px solid #1a1a2e;border-radius:12px;padding:40px;text-align:center;max-width:600px;margin:0 auto}
+.contact-box h3{font-size:20px;margin-bottom:8px}
+.contact-box p{color:#6b7280;font-size:13px;margin-bottom:20px}
+.contact-methods{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-method{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#111122;border:1px solid #1a1a2e;border-radius:8px;color:#9ca3af;text-decoration:none;font-size:13px;transition:all .2s}
+.contact-method:hover{border-color:#6366f1;color:#e2e4e9}
+
+footer{padding:40px 20px;text-align:center;border-top:1px solid #1a1a2e}
+footer p{font-size:12px;color:#4b5563}
+
+@media(max-width:640px){
+.hero h1{font-size:32px}
+.projects{grid-template-columns:1fr}
+section{padding:50px 16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">fx2329</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badges">
+    <span class="badge"><span class="dot"></span> Available for projects</span>
+    <span class="badge">3+ products shipped</span>
+    <span class="badge">AI-accelerated dev</span>
+  </div>
+  <h1>I build <span>fast, clean</span><br>web products</h1>
+  <p>全栈开发者。用 AI 提效，交付速度是传统开发的 3-5 倍。接网站、Chrome 插件、小程序、AI 工具开发。</p>
+  <div class="cta-row">
+    <a href="#contact" class="btn btn-primary">Hire Me</a>
+    <a href="#work" class="btn btn-outline">View My Work</a>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-label">Portfolio</div>
+  <h2>Recent Work</h2>
+  <p class="section-desc">All projects built with privacy-first architecture. Every tool runs locally in the browser.</p>
+  <div class="projects">
+    <a href="https://toolstation.vercel.app" target="_blank" class="project-card">
+      <div class="project-icon" style="background:rgba(99,102,241,.12);color:#818cf8">{ }</div>
+      <h3>DevTool Station</h3>
+      <div class="tech">React · Vite · Tailwind</div>
+      <div class="desc">12 developer tools including JSON formatter, Base64 encoder, QR code generator, regex tester. Zero data leaves the browser.</div>
+      <div class="link-hint">Live demo →</div>
+    </a>
+    <a href="https://ai-tools.vercel.app" target="_blank" class="project-card">
+      <div class="project-icon" style="background:rgba(168,85,247,.12);color:#a78bfa">AI</div>
+      <h3>AI Tool Suite</h3>
+      <div class="tech">Vanilla JS · CSS</div>
+      <div class="desc">8 smart tools: text summarizer, grammar checker, readability scorer, word cloud. All browser-native APIs.</div>
+      <div class="link-hint">Live demo →</div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-icon" style="background:rgba(34,197,94,.12);color:#4ade80">EX</div>
+      <h3>DevTool Box (Chrome Extension)</h3>
+      <div class="tech">Chrome API · JS</div>
+      <div class="desc">Browser toolbar with 8 utilities. Premium features with paywall. Ready for Chrome Web Store.</div>
+      <div class="link-hint">Coming to Chrome Store</div>
+    </a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-label">Services</div>
+  <h2>What I Can Build for You</h2>
+  <p class="section-desc">AI-accelerated development. Same quality, delivered faster.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="s-icon">🌐</div>
+      <h4>Website Development</h4>
+      <p>企业官网 · 落地页 · 工具站 · 博客。响应式设计，SEO 优化，极速加载。</p>
+      <div class="price-tag">from ¥2,000</div>
+    </div>
+    <div class="service-card">
+      <div class="s-icon">🧩</div>
+      <h4>Chrome Extensions</h4>
+      <p>浏览器插件开发。从设计到上架 Chrome Web Store，全流程交付。</p>
+      <div class="price-tag">from ¥1,500</div>
+    </div>
+    <div class="service-card">
+      <div class="s-icon">📱</div>
+      <h4>Mini Programs</h4>
+      <p>微信小程序开发。电商、工具、展示类。上线审核全包。</p>
+      <div class="price-tag">from ¥3,000</div>
+    </div>
+    <div class="service-card">
+      <div class="s-icon">🤖</div>
+      <h4>AI Tool Development</h4>
+      <p>AI 工具开发。文本处理、数据分析、自动化工作流。浏览器端运行。</p>
+      <div class="price-tag">from ¥2,500</div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-label">Process</div>
+  <h2>How I Work</h2>
+  <p class="section-desc">Transparent process. Fast turnaround.</p>
+  <div class="process">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>Requirements</h4>
+      <p>你告诉我需求，我快速评估可行性和报价</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>Prototype</h4>
+      <p>24-48 小时内交付可交互原型，确认方向</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>Development</h4>
+      <p>AI 加速开发，持续给你看进度</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>Delivery</h4>
+      <p>完整交付 + 部署上线 + 30 天维护</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 style="text-align:center">Let's Work Together</h2>
+  <p class="section-desc" style="text-align:center;max-width:400px;margin:0 auto 30px">有项目想做？聊聊需求，我 24 小时内回复。</p>
+  <div class="contact-box">
+    <div class="contact-methods">
+      <a href="https://github.com/fx2329" target="_blank" class="contact-method">GitHub</a>
+      <a href="mailto:fx2329@users.noreply.github.com" class="contact-method">Email</a>
+    </div>
+    <p style="margin-top:16px;font-size:11px;color:#4b5563">或直接在 GitHub 开 Issue 聊需求</p>
+  </div>
+</section>
+
+<footer>
+  <p>fx2329 &copy; 2026. Built with AI, deployed on Vercel.</p>
+</footer>
+
+</body>
+</html>
